@@ -1,0 +1,758 @@
+<!doctype html>
+<html lang="en-IE">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cian O’Sullivan — AI Implementation &amp; Consulting</title>
+    <meta
+      name="description"
+      content="Cian O’Sullivan, Cork. SaaS leadership, software delivery and practical AI projects. Explore my work, code and approach to evaluating an AI pilot."
+    />
+    <style>
+      :root {
+        --ink: #19152a;
+        --purple: #5735c6;
+        --rule: #d6d3e2;
+        --paper: #f8f7fc;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        color: var(--ink);
+        background: var(--paper);
+        font:
+          17px/1.6 Arial,
+          sans-serif;
+      }
+      header,
+      main,
+      footer {
+        width: min(88%, 1210px);
+        margin: auto;
+      }
+      header,
+      nav,
+      footer,
+      .actions,
+      .links {
+        display: flex;
+        align-items: center;
+        gap: 26px;
+      }
+      header,
+      footer {
+        justify-content: space-between;
+        padding: 24px 0;
+      }
+      header {
+        border-bottom: 1px solid var(--rule);
+      }
+      a,
+      button {
+        color: inherit;
+        font:
+          600 15px Arial,
+          sans-serif;
+        text-decoration: none;
+        cursor: pointer;
+      }
+      a:hover,
+      button:hover {
+        color: var(--purple);
+        text-decoration: underline;
+        text-underline-offset: 5px;
+      }
+      :focus-visible {
+        outline: 3px solid #9777ff;
+        outline-offset: 5px;
+      }
+      .brand {
+        font-size: 23px;
+        letter-spacing: -1.6px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .brand:before {
+        content: "";
+        width: 29px;
+        height: 29px;
+        background: repeating-conic-gradient(
+          var(--purple) 0deg 10deg,
+          transparent 10deg 20deg
+        );
+        border-radius: 50%;
+      }
+      .pill {
+        display: inline-block;
+        padding: 15px 23px;
+        border-radius: 32px;
+        background: var(--ink);
+        color: white;
+      }
+      .pill:hover {
+        background: var(--purple);
+        color: white;
+        text-decoration: none;
+      }
+      .hero {
+        position: relative;
+        padding: clamp(65px, 7vw, 106px) 0;
+      }
+      .hero > div {
+        position: relative;
+        width: 54%;
+      }
+      canvas {
+        position: absolute;
+        width: 52%;
+        height: 100%;
+        right: -4%;
+        top: 0;
+        pointer-events: none;
+      }
+      small,
+      time,
+      .label {
+        font:
+          600 12px/1.55 ui-monospace,
+          Menlo,
+          monospace;
+        text-transform: uppercase;
+        letter-spacing: 1.35px;
+        color: var(--purple);
+      }
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+      h1 {
+        font-size: clamp(72px, 9vw, 127px);
+        letter-spacing: -0.081em;
+        line-height: 0.91;
+        margin: 24px 0 30px;
+      }
+      h1 span {
+        display: block;
+      }
+      i {
+        color: var(--purple);
+      }
+      p {
+        color: #514e61;
+        max-width: 62ch;
+      }
+      .hero p {
+        font-size: clamp(18px, 1.55vw, 22px);
+        max-width: 43ch;
+        line-height: 1.47;
+      }
+      .actions,
+      .links {
+        margin-top: 28px;
+        flex-wrap: wrap;
+      }
+      .metrics {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        border-block: 1px solid var(--rule);
+        padding: 30px 0;
+      }
+      .metrics div {
+        padding: 0 10%;
+        border-left: 1px solid var(--rule);
+        font-size: 15px;
+      }
+      .metrics div:first-child {
+        padding-left: 0;
+        border: 0;
+      }
+      strong {
+        font-size: clamp(34px, 3.8vw, 54px);
+        letter-spacing: -0.06em;
+        display: block;
+        line-height: 1.2;
+      }
+      section {
+        padding: 75px 0;
+      }
+      h2 {
+        font-size: clamp(38px, 4.7vw, 66px);
+        letter-spacing: -0.065em;
+        line-height: 1.1;
+        margin: 10px 0 32px;
+      }
+      h3 {
+        font-size: 26px;
+        letter-spacing: -0.04em;
+        line-height: 1.2;
+        margin-bottom: 12px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 22px;
+      }
+      article {
+        border-top: 1px solid var(--rule);
+        padding: 26px 0;
+      }
+      article small {
+        display: block;
+        margin-bottom: 18px;
+      }
+      .links a,
+      footer a {
+        color: var(--purple);
+        border-bottom: 1px solid;
+      }
+      .pilot {
+        background: #211b37;
+        color: white;
+        padding: 5%;
+        border-radius: 26px;
+        margin-top: 42px;
+        gap: 7%;
+      }
+      .pilot p {
+        color: #dbd6ea;
+      }
+      .pilot small,
+      .pilot strong {
+        color: #c6b4ff;
+      }
+      .pilot h3 {
+        margin: 16px 0;
+        font-size: 34px;
+      }
+      label {
+        display: flex;
+        justify-content: space-between;
+        font-size: 15px;
+        gap: 10px;
+      }
+      input {
+        width: 100%;
+        accent-color: #bfa5ff;
+        margin: 8px 0 16px;
+      }
+      output {
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+      }
+      .pilot strong {
+        margin-top: 20px;
+      }
+      .pilot .formula {
+        margin-top: 14px;
+        font-size: 14px;
+      }
+      .row {
+        display: grid;
+        grid-template-columns: 30% 1fr;
+        gap: 5%;
+      }
+      .row p + p {
+        margin-top: 10px;
+      }
+      #experience,
+      #education,
+      footer {
+        border-top: 1px solid var(--rule);
+      }
+      #education .grid {
+        gap: 7%;
+      }
+      ul {
+        list-style: none;
+        padding: 0;
+      }
+      li {
+        padding: 14px 0;
+        border-top: 1px solid var(--rule);
+      }
+      li b {
+        display: block;
+      }
+      button {
+        border: none;
+        background: none;
+        padding: 0;
+      }
+      footer {
+        padding: 36px 0 60px;
+        flex-wrap: wrap;
+      }
+      @media (max-width: 800px) {
+        nav {
+          gap: 16px;
+        }
+        nav a:nth-child(3) {
+          display: none;
+        }
+        .hero > div {
+          width: 100%;
+        }
+        .hero p {
+          max-width: 100%;
+        }
+        .hero {
+          padding: 44px 0 0;
+          display: flex;
+          flex-direction: column-reverse;
+        }
+        canvas {
+          position: static;
+          width: 100%;
+          height: min(78vw, 385px);
+        }
+        .grid,
+        .row {
+          grid-template-columns: 1fr;
+          gap: 14px;
+        }
+        #education .grid {
+          gap: 20px;
+        }
+        section {
+          padding: 48px 0;
+        }
+        .pilot {
+          padding: 26px;
+          gap: 28px;
+        }
+        .metrics div {
+          padding: 0 8px;
+          font-size: 13px;
+          line-height: 1.35;
+        }
+        .metrics strong {
+          font-size: 6vw;
+          margin-bottom: 6px;
+        }
+        h1 {
+          font-size: 17vw;
+        }
+      }
+      @media (max-width: 580px) {
+        nav a:nth-child(2) {
+          display: none;
+        }
+        header {
+          padding: 15px 0;
+        }
+        .pill {
+          padding: 13px 17px;
+        }
+        .brand {
+          font-size: 19px;
+        }
+        .actions {
+          gap: 18px;
+        }
+        small {
+          font-size: 10px;
+        }
+        body {
+          font-size: 16px;
+        }
+      }
+      @media print {
+        @page {
+          margin: 14mm;
+        }
+        body {
+          background: white;
+          font-size: 10pt;
+          line-height: 1.35;
+        }
+        header,
+        canvas,
+        .actions,
+        .pilot,
+        button,
+        .links {
+          display: none;
+        }
+        main,
+        footer,
+        .hero > div {
+          width: 100%;
+        }
+        section,
+        .hero,
+        article,
+        .metrics,
+        footer {
+          padding: 10px 0;
+        }
+        h1,
+        h2,
+        h3,
+        strong,
+        .hero p {
+          font-size: 14pt;
+          margin: 6px 0;
+        }
+        h1 {
+          font-size: 32pt;
+        }
+        h1 span {
+          display: inline;
+        }
+        article,
+        li {
+          break-inside: avoid;
+        }
+        #experience {
+          break-before: page;
+        }
+        .grid {
+          grid-template-columns: 1fr 1fr;
+          gap: 14px;
+        }
+        li {
+          padding: 6px 0;
+        }
+        footer a {
+          font-size: 10pt;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <a href="#top" class="brand" aria-label="Cian O’Sullivan, home">COS</a>
+      <nav aria-label="Main">
+        <a href="#work">Projects</a><a href="#experience">Experience</a
+        ><a href="#education">Skills &amp; education</a
+        ><a class="pill" href="#contact">Contact ↘</a>
+      </nav>
+    </header>
+    <main id="top">
+      <section class="hero">
+        <canvas aria-hidden="true"></canvas>
+        <div>
+          <small>AI implementation &amp; consulting</small>
+          <h1>
+            Cian <span>O’Sullivan<i>.</i></span>
+          </h1>
+          <p>
+            I’ve led a SaaS business, managed product teams and helped clients
+            move to new software. I’m now focused on helping teams decide where
+            AI is worth using and how to measure the difference it makes.
+          </p>
+          <div class="actions">
+            <a class="pill" href="#work">Explore my work ↓</a
+            ><a href="https://github.com/Cianos88">GitHub ↗</a>
+          </div>
+        </div>
+      </section>
+      <div class="metrics">
+        <div>
+          <strong>85 people</strong>Led across five countries at Box + Dice
+        </div>
+        <div>
+          <strong>650 → 122</strong>Reported bugs in six months at Box + Dice
+        </div>
+        <div><strong>$1M+</strong>Contracts closed at SimpleWay</div>
+      </div>
+      <section id="work">
+        <small>01 / Selected work</small>
+        <h2>What I’ve been building</h2>
+        <div class="grid">
+          <article>
+            <small>Personal project / OpenClaw</small>
+            <h3>Job search assistant</h3>
+            <p>
+              I kept spending time reading job descriptions only to find a
+              deal-breaker halfway down the page. I set up an agent to compare
+              roles against my criteria, summarise the fit and track
+              applications. I still decide which roles to pursue.
+            </p>
+          </article>
+          <article>
+            <small>In development / Retrieval-augmented generation</small>
+            <h3>Answers from business documents</h3>
+            <p>
+              I’m building an assistant that can answer questions from a small
+              business’s own documents. My first test will include questions the
+              documents can’t answer. I want to measure how often it gets those
+              right, alongside accuracy and cost per query.
+            </p>
+          </article>
+          <article>
+            <small>Capstone / Django · REST · MariaDB</small>
+            <h3>Red Devils Newsroom</h3>
+            <p>
+              What happens if a journalist changes a story after an editor
+              approves it? I send it back through review and take it off the
+              public feed until it’s approved again. The app also handles
+              subscriptions, newsletters and a token-authenticated API.
+            </p>
+            <div class="links">
+              <a href="https://github.com/Cianos88/red-devils-newsroom"
+                >Source ↗</a
+              ><a
+                href="https://github.com/Cianos88/red-devils-newsroom/blob/main/news/tests.py"
+                >Tests ↗</a
+              >
+            </div>
+          </article>
+          <article>
+            <small>Marketplace / Django · REST · SQL</small>
+            <h3>Red Devils Market</h3>
+            <p>
+              I built a marketplace where a supporter can buy from several
+              vendors in one checkout. A buyer can leave a review without
+              ordering, but the app checks their purchase history before marking
+              it as verified.
+            </p>
+            <div class="links">
+              <a href="https://github.com/Cianos88/red-devils-market"
+                >Source ↗</a
+              ><a
+                href="https://github.com/Cianos88/red-devils-market/blob/main/shop/tests.py"
+                >Tests ↗</a
+              ><a
+                href="https://github.com/Cianos88/red-devils-market/blob/main/Planning/api_sequence_diagram.svg"
+                >API diagram ↗</a
+              >
+            </div>
+          </article>
+        </div>
+        <div class="links">
+          <a href="https://github.com/Cianos88/shelf-track"
+            >SQLite inventory tool ↗</a
+          ><a href="https://github.com/Cianos88/python-task-manager"
+            >Python task manager ↗</a
+          ><a href="https://github.com/Cianos88/django-sticky-notes"
+            >Django sticky notes ↗</a
+          >
+        </div>
+        <div class="grid pilot">
+          <div>
+            <small>Interactive example / AI pilot</small>
+            <h3>Would AI save the support team time?</h3>
+            <p>
+              Suppose an agent takes six minutes to reply to a ticket. An AI
+              draft looks quick, but someone still has to check it. Change the
+              assumptions to see when the pilot stops saving time.
+            </p>
+            <p class="formula">
+              I’d compare similar tickets and track errors and reopened cases
+              before recommending a rollout. These are illustrative figures.
+            </p>
+          </div>
+          <div>
+            <label for="volume"
+              >Tickets a week <output for="volume"></output></label
+            ><input
+              id="volume"
+              type="range"
+              min="0"
+              max="2000"
+              step="25"
+              value="500"
+            />
+            <label for="manual"
+              >Manual reply (min) <output for="manual"></output></label
+            ><input id="manual" type="range" min="1" max="15" value="6" />
+            <label for="review"
+              >AI draft, checks &amp; edits (min)
+              <output for="review"></output></label
+            ><input
+              id="review"
+              type="range"
+              min="0.5"
+              max="15"
+              step="0.5"
+              value="3"
+            />
+            <strong id="result" aria-live="polite"></strong>
+            <p class="formula" id="calculation"></p>
+          </div>
+        </div>
+      </section>
+      <section id="experience">
+        <small>02 / Experience</small>
+        <h2>Software delivery &amp; leadership</h2>
+        <article class="row">
+          <time>2018 – 2020</time>
+          <div>
+            <h3>Box + Dice</h3>
+            <p><b>CEO / General Manager &amp; Head of Product</b></p>
+            <p>
+              I led an 85-person team across five countries in a SaaS business
+              with $20M in annual turnover. During a redesign and migration from
+              PHP to Ruby on Rails, we reduced reported bugs from 650 to 122 in
+              six months.
+            </p>
+            <p>
+              My work included moving client data from existing CRMs and
+              coordinating integrations with Salesforce and payroll systems.
+            </p>
+          </div>
+        </article>
+        <article class="row">
+          <time>2016 – 2018</time>
+          <div>
+            <h3>SimpleWay Europe</h3>
+            <p><b>IT Sales Manager, EMEA</b></p>
+            <p>
+              I sold airport technology and stayed involved after launch,
+              including supporting flight data integrations for passenger
+              displays at Tel Aviv Airport. I closed over $1M in contracts and
+              was named Top Salesperson in 2017.
+            </p>
+          </div>
+        </article>
+        <article class="row">
+          <time>2015 – 2016</time>
+          <div>
+            <h3>Edwards Lifesciences</h3>
+            <p><b>Junior Strategy Analyst</b></p>
+            <p>
+              I analysed European markets, competitors and the sales pipeline to
+              help the leadership team decide where to focus.
+            </p>
+          </div>
+        </article>
+      </section>
+      <section id="education">
+        <div class="grid">
+          <div>
+            <small>03 / Capabilities</small>
+            <h2>Skills</h2>
+            <ul>
+              <li>
+                <b>AI adoption</b>Workflow analysis, agent setup, prompt testing
+                and pilot evaluation
+              </li>
+              <li>
+                <b>Implementation</b>Client onboarding, CRM migration, data
+                mapping, API integrations and training
+              </li>
+              <li>
+                <b>Engineering</b>Python, Django, SQL, REST APIs, Git and
+                automated testing
+              </li>
+              <li>
+                <b>Delivery</b>Product management, Scrum, PRINCE2, Jira and
+                Salesforce
+              </li>
+            </ul>
+          </div>
+          <div>
+            <small>04 / Training</small>
+            <h2>Education</h2>
+            <ul>
+              <li>
+                <b>Software Engineering Bootcamp</b>HyperionDev in partnership
+                with Imperial College London · Expected January 2027
+              </li>
+              <li>
+                <b>CS50’s Introduction to Programming with Python</b>Harvard
+                University
+              </li>
+              <li>
+                <b>MSc Business Management (Honours)</b>Wageningen University
+                &amp; Research · 2015
+              </li>
+              <li>
+                <b>MSc Economics (Honours)</b>Czech University of Life Sciences
+                · 2015
+              </li>
+              <li>
+                <b>Bachelor of Commerce</b>National University of Ireland Galway
+                · 2011
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer id="contact">
+      <div>
+        <b>Cian O’Sullivan</b>
+        <p>Cork, Ireland · Eligible to work in Ireland and the UK</p>
+      </div>
+      <a href="mailto:cianos88@gmail.com">cianos88@gmail.com ↗</a
+      ><a href="https://github.com/Cianos88">github.com/Cianos88</a
+      ><button type="button" onclick="window.print()">Print / Save PDF</button>
+    </footer>
+    <script>
+      const sliders = document.querySelectorAll("input");
+      function estimate() {
+        const [volume, manual, review] = Array.from(sliders, (input) => {
+          input.labels[0].querySelector("output").value = input.value;
+          return input.valueAsNumber;
+        });
+        const hours = (volume * (manual - review)) / 60;
+        document.querySelector("#result").textContent =
+          hours === 0
+            ? "No time saved"
+            : Math.abs(hours).toFixed(1) +
+              (hours > 0 ? " hrs saved" : " hrs extra") +
+              " / week";
+        document.querySelector("#calculation").textContent =
+          volume + " × (" + manual + " − " + review + ") minutes ÷ 60";
+      }
+      sliders.forEach((input) => input.addEventListener("input", estimate));
+      estimate();
+
+      // Draw a twisted loop from a sequence of elliptical cross-sections.
+      const canvas = document.querySelector("canvas");
+      const ctx = canvas.getContext("2d");
+      const motion = matchMedia("(prefers-reduced-motion: reduce)");
+      function draw(phase) {
+        const { width: w, height: h } = canvas;
+        ctx.clearRect(0, 0, w, h);
+        const size = Math.min(w, h) / 3.8;
+        ctx.setTransform(size, 0, 0, size, w / 2, h / 2);
+        const { sin, cos, PI } = Math;
+        for (let i = 0; i < 180; i++) {
+          const a = (2 * PI * i) / 180;
+          const twist = 1.5 * a + phase;
+          ctx.beginPath();
+          for (let j = 0; j <= 90; j++) {
+            const b = (2 * PI * j) / 90;
+            const r =
+              1.04 + 0.72 * cos(b) * cos(twist) - 0.29 * sin(b) * sin(twist);
+            const z =
+              0.72 * cos(b) * sin(twist) +
+              0.29 * sin(b) * cos(twist) +
+              0.22 * sin(3 * a);
+            const x = r * cos(a),
+              y = 0.79 * r * sin(a) + 0.61 * z;
+            ctx.lineTo(x * 0.91 + y * 0.41, y * 0.91 - x * 0.41);
+          }
+          ctx.strokeStyle =
+            "hsla(" +
+            (252 + 23 * sin(a)) +
+            ",84%," +
+            (49 + 17 * sin(a + 1)) +
+            "%,.72)";
+          ctx.lineWidth = 0.0048;
+          ctx.stroke();
+        }
+        ctx.resetTransform();
+      }
+      function resize() {
+        const ratio = Math.min(devicePixelRatio, 2);
+        canvas.width = canvas.clientWidth * ratio;
+        canvas.height = canvas.clientHeight * ratio;
+        draw(0.5);
+      }
+      new ResizeObserver(resize).observe(canvas);
+      canvas.parentElement.addEventListener("pointermove", (event) => {
+        if (!motion.matches && event.pointerType === "mouse")
+          draw(event.clientX / innerWidth);
+      });
+    </script>
+  </body>
+</html>
