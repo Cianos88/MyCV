@@ -105,13 +105,39 @@
         position: relative;
         width: 54%;
       }
-      canvas {
+      .art {
         position: absolute;
         width: 52%;
         height: 100%;
         right: -4%;
         top: 0;
-        pointer-events: none;
+        display: grid;
+        place-items: center;
+        container-type: size;
+        overflow: clip;
+      }
+      canvas {
+        width: min(100cqw, 100cqh);
+        aspect-ratio: 1;
+        height: auto;
+        animation: spin 24s linear infinite paused;
+      }
+      @keyframes spin {
+        to { transform: rotate(360deg); }
+      }
+      #motion {
+        position: absolute;
+        bottom: 8px;
+        right: 8%;
+        font-size: 13px;
+        padding: 8px;
+        color: var(--purple);
+      }
+      @media (max-width: 800px) {
+        #motion { right: 0; bottom: 0; }
+      }
+      @media print {
+        .art { display: none; }
       }
       small,
       time,
@@ -305,8 +331,8 @@
           display: flex;
           flex-direction: column-reverse;
         }
-        canvas {
-          position: static;
+        .art {
+          position: relative;
           width: 100%;
           height: min(78vw, 385px);
         }
@@ -437,7 +463,10 @@
     </header>
     <main id="top">
       <section class="hero">
-        <canvas aria-hidden="true"></canvas>
+        <aside class="art" aria-label="Animated spiral">
+          <canvas aria-hidden="true"></canvas>
+          <button type="button" id="motion" hidden>Pause animation</button>
+        </aside>
         <div>
           <small>AI implementation &amp; consulting</small>
           <h1>
@@ -751,9 +780,16 @@
         draw(0.5);
       }
       new ResizeObserver(resize).observe(canvas);
-      canvas.parentElement.addEventListener("pointermove", (event) => {
-        if (!motion.matches && event.pointerType === "mouse")
-          draw(event.clientX / innerWidth);
+      const toggle = document.querySelector("#motion");
+      function setPlaying(playing) {
+        canvas.style.animationPlayState = playing ? "running" : "paused";
+        toggle.textContent = playing ? "Pause animation" : "Play animation";
+      }
+      toggle.hidden = false;
+      setPlaying(!motion.matches);
+      motion.addEventListener("change", () => setPlaying(!motion.matches));
+      toggle.addEventListener("click", () => {
+        setPlaying(canvas.style.animationPlayState !== "running");
       });
     </script>
   </body>
