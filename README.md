@@ -2,7 +2,7 @@
 
 [View my CV](https://cianos88.github.io/MyCV/)
 
-My background in SaaS implementation and product leadership, personal AI projects and selected Python and Django work. The interactive support example compares manual handling time with the time spent generating, checking and editing an AI draft.
+My background in SaaS implementation and product leadership, personal AI projects and selected Python and Django work. The support calculator compares weekly staff hours for manual replies and AI drafts with human review. Change the ticket volume or handling times, select Show break-even to compare equal handling times, or reset the example. All calculations run in the browser.
 
 ## Run locally
 

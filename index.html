@@ -8,6 +8,11 @@
       name="description"
       content="Cian O’Sullivan, Cork. SaaS leadership, software delivery and practical AI projects. Explore my work, code and approach to evaluating an AI pilot."
     />
+    <meta name="theme-color" content="#5735c6" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%235735c6'/%3E%3Ccircle cx='16' cy='16' r='10' stroke='white' stroke-width='5' stroke-dasharray='1 2.14' fill='none'/%3E%3C/svg%3E"
+    />
     <style>
       :root {
         --ink: #19152a;
@@ -123,7 +128,9 @@
         animation: spin 24s linear infinite paused;
       }
       @keyframes spin {
-        to { transform: rotate(360deg); }
+        to {
+          transform: rotate(360deg);
+        }
       }
       #motion {
         position: absolute;
@@ -133,11 +140,18 @@
         padding: 8px;
         color: var(--purple);
       }
-      @media (max-width: 800px) {
-        #motion { right: 0; bottom: 0; }
+      @media screen and (max-width: 800px) {
+        #motion {
+          right: 0;
+          bottom: 0;
+          background: var(--paper);
+          border-radius: 20px;
+        }
       }
       @media print {
-        .art { display: none; }
+        .art {
+          display: none;
+        }
       }
       small,
       time,
@@ -266,9 +280,54 @@
         accent-color: #bfa5ff;
         margin: 8px 0 16px;
       }
-      output {
+      label span {
         font-variant-numeric: tabular-nums;
         white-space: nowrap;
+      }
+      .comparison {
+        margin-top: 24px;
+        font-size: 15px;
+        font-variant-numeric: tabular-nums;
+      }
+      .comparison b {
+        float: right;
+      }
+      @media (max-width: 430px) {
+        .comparison b {
+          display: block;
+          float: none;
+        }
+      }
+      .track {
+        height: 9px;
+        margin: 5px 0 13px;
+        background: #413758;
+        border-radius: 6px;
+      }
+      .track span {
+        display: block;
+        height: 100%;
+        border-radius: inherit;
+        background: #c6b4ff;
+      }
+      #assisted {
+        background: #7ee8d0;
+      }
+      .scenarios {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 24px;
+      }
+      .scenarios button {
+        border: 1px solid #9487b9;
+        border-radius: 20px;
+        padding: 10px 14px;
+        font-size: 14px;
+      }
+      .scenarios button:hover {
+        color: #211b37;
+        background: #e8dfff;
       }
       .pilot strong {
         margin-top: 20px;
@@ -313,7 +372,7 @@
         padding: 36px 0 60px;
         flex-wrap: wrap;
       }
-      @media (max-width: 800px) {
+      @media screen and (max-width: 800px) {
         nav {
           gap: 16px;
         }
@@ -334,7 +393,9 @@
         .art {
           position: relative;
           width: 100%;
+          right: auto;
           height: min(78vw, 385px);
+          margin-bottom: 30px;
         }
         .grid,
         .row {
@@ -364,9 +425,15 @@
           font-size: 17vw;
         }
       }
-      @media (max-width: 580px) {
-        header, nav { gap: 8px; }
-        nav .pill { white-space: nowrap; padding: 12px; }
+      @media screen and (max-width: 580px) {
+        header,
+        nav {
+          gap: 8px;
+        }
+        nav .pill {
+          white-space: nowrap;
+          padding: 12px;
+        }
         nav a:nth-child(2) {
           display: none;
         }
@@ -402,8 +469,7 @@
         canvas,
         .actions,
         .pilot,
-        button,
-        .links {
+        button {
           display: none;
         }
         main,
@@ -435,6 +501,21 @@
         article,
         li {
           break-inside: avoid;
+        }
+        .links {
+          margin-top: 8px;
+          gap: 12px;
+        }
+        .links a {
+          font-size: 9pt;
+        }
+        .row {
+          grid-template-columns: 23% 1fr;
+        }
+        .hero::after {
+          display: block;
+          content: "cianos88@gmail.com   ·   cianos88.github.io/MyCV/";
+          margin-top: 10px;
         }
         #experience {
           break-before: page;
@@ -479,7 +560,8 @@
           </p>
           <div class="actions">
             <a class="pill" href="#work">Explore my work ↓</a
-            ><a href="https://github.com/Cianos88">GitHub ↗</a>
+            ><a href="#pilot">Try the calculator ↓</a>
+            <a href="https://github.com/Cianos88">GitHub ↗</a>
           </div>
         </div>
       </section>
@@ -565,7 +647,7 @@
             >Django sticky notes ↗</a
           >
         </div>
-        <div class="grid pilot">
+        <div class="grid pilot" id="pilot">
           <div>
             <small>Interactive example / AI pilot</small>
             <h3>Would AI save the support team time?</h3>
@@ -575,13 +657,24 @@
               assumptions to see when the pilot stops saving time.
             </p>
             <p class="formula">
-              I’d compare similar tickets and track errors and reopened cases
-              before recommending a rollout. These are illustrative figures.
+              I’d run a trial on similar tickets and compare errors and reopened
+              cases before recommending a rollout. These figures illustrate
+              staff time only. They exclude training and software costs.
             </p>
+            <div class="comparison">
+              Manual replies <b id="beforeHours"></b>
+              <div class="track"><span id="manualBar"></span></div>
+              AI with human review <b id="afterHours"></b>
+              <div class="track"><span id="assisted"></span></div>
+            </div>
+            <div class="scenarios">
+              <button type="button" id="equal">Show break-even</button>
+              <button type="button" id="reset">Reset example</button>
+            </div>
           </div>
           <div>
             <label for="volume"
-              >Tickets a week <output for="volume"></output></label
+              >Tickets a week <span id="volumeValue"></span></label
             ><input
               id="volume"
               type="range"
@@ -591,11 +684,11 @@
               value="500"
             />
             <label for="manual"
-              >Manual reply (min) <output for="manual"></output></label
+              >Manual reply (min) <span id="manualValue"></span></label
             ><input id="manual" type="range" min="1" max="15" value="6" />
             <label for="review"
               >AI draft, checks &amp; edits (min)
-              <output for="review"></output></label
+              <span id="reviewValue"></span></label
             ><input
               id="review"
               type="range"
@@ -613,7 +706,7 @@
         <small>02 / Experience</small>
         <h2>Software delivery &amp; leadership</h2>
         <article class="row">
-          <time>2018 – 2020</time>
+          <span class="label">2018 – 2020</span>
           <div>
             <h3>Box + Dice</h3>
             <p><b>CEO / General Manager &amp; Head of Product</b></p>
@@ -630,7 +723,7 @@
           </div>
         </article>
         <article class="row">
-          <time>2016 – 2018</time>
+          <span class="label">2016 – 2018</span>
           <div>
             <h3>SimpleWay Europe</h3>
             <p><b>IT Sales Manager, EMEA</b></p>
@@ -643,7 +736,7 @@
           </div>
         </article>
         <article class="row">
-          <time>2015 – 2016</time>
+          <span class="label">2015 – 2016</span>
           <div>
             <h3>Edwards Lifesciences</h3>
             <p><b>Junior Strategy Analyst</b></p>
@@ -717,22 +810,44 @@
       ><button type="button" onclick="window.print()">Print / Save PDF</button>
     </footer>
     <script>
-      const sliders = document.querySelectorAll("input");
+      const sliders = document.querySelectorAll("#pilot input");
       function estimate() {
         const [volume, manual, review] = Array.from(sliders, (input) => {
-          input.labels[0].querySelector("output").value = input.value;
+          document.getElementById(input.id + "Value").textContent = input.value;
           return input.valueAsNumber;
         });
         const hours = (volume * (manual - review)) / 60;
+        const longest = Math.max(manual, review);
+        function showTime(labelId, barId, minutes) {
+          const weekly = (volume * minutes) / 60;
+          document.getElementById(labelId).textContent =
+            weekly.toFixed(1) + " h/wk";
+          document.getElementById(barId).style.width =
+            (volume ? (100 * minutes) / longest : 0) + "%";
+        }
+        showTime("beforeHours", "manualBar", manual);
+        showTime("afterHours", "assisted", review);
         document.querySelector("#result").textContent =
-          hours === 0
-            ? "No time saved"
-            : Math.abs(hours).toFixed(1) +
-              (hours > 0 ? " hrs saved" : " hrs extra") +
-              " / week";
+          volume === 0
+            ? "No tickets"
+            : hours === 0
+              ? "Break-even"
+              : Math.abs(hours).toFixed(1) +
+                (hours > 0 ? " hrs saved" : " hrs extra") +
+                " / week";
         document.querySelector("#calculation").textContent =
           volume + " × (" + manual + " − " + review + ") minutes ÷ 60";
       }
+      document.getElementById("equal").addEventListener("click", () => {
+        const [volume, manual, review] = sliders;
+        if (!volume.valueAsNumber) volume.value = volume.defaultValue;
+        review.value = manual.value;
+        estimate();
+      });
+      document.getElementById("reset").addEventListener("click", () => {
+        sliders.forEach((input) => (input.value = input.defaultValue));
+        estimate();
+      });
       sliders.forEach((input) => input.addEventListener("input", estimate));
       estimate();
 
