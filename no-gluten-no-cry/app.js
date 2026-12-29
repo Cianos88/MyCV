@@ -129,12 +129,12 @@ function render() {
       const r=byId.get(id),btn=label('','button');
       btn.type='button';btn.className='meal';
       const photo=label('','span');photo.className='recipe-photo '+r.imageClass;photo.setAttribute('aria-label','Finished '+r.name);
-      btn.append(photo,label(meals[i]+' · '+r.minutes+' min','small'),label(r.name,'span'),label(euro(estimateCost(r))+' approx. / serving','small'));
+      btn.append(photo,label(meals[i]+' · '+r.minutes+' min','small'),label(r.name,'span'),label(euro(estimateCost(r,active.prefs.people))+' total ingredients · '+active.prefs.people+(active.prefs.people===1?' person':' people'),'small'));
       btn.onclick=()=>openRecipe(r);day.append(btn);
     }
     return day;
   }));
-  $('servings').textContent='For '+active.prefs.people+(active.prefs.people===1?' person':' people')+' · shopping list for '+active.prefs.store+'. Meal costs are per serving and use everyday-value estimates; full packs can cost more.';
+  $('servings').textContent='For '+active.prefs.people+(active.prefs.people===1?' person':' people')+' · shopping list for '+active.prefs.store+'. Recipe totals add the cost of every listed ingredient at the quantities shown, scaled for the selected people. Totals are rounded to €0.10 and use everyday-value price estimates, not per-serving labels. They value ingredient quantities used, not whole checkout packs, so buying packs can cost more and leave leftovers. Prices checked 29 Dec 2026; some items are estimates and M&S Ireland is not covered.';
   $('groceries').replaceChildren(...groceryGroups().map(([aisle,items])=>{
     const group=label('','section');group.className='aisle';group.append(label(aisle,'h3'));
     for(const {index,item,quantity} of items) {
