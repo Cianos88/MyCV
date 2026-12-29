@@ -75,7 +75,7 @@ function openRecipe(recipe) {
   $('recipe-name').textContent=recipe.name;
   $('recipe-photo').className='recipe-photo recipe-photo-large '+recipe.imageClass;
   $('recipe-photo').setAttribute('aria-label','Finished '+recipe.name);
-  $('recipe-cost').textContent='Approx. '+euro(estimateCost(recipe))+' per serving · '+euro(estimateCost(recipe,active.prefs.people))+' for '+active.prefs.people+(active.prefs.people===1?' person':' people')+' using everyday-value estimates.';
+  $('recipe-cost').textContent='Approx. total ingredient cost: '+euro(estimateCost(recipe,active.prefs.people))+' for all listed ingredients for '+active.prefs.people+(active.prefs.people===1?' person':' people')+' using everyday-value estimates.';
   const sourceBox=$('recipe-source');sourceBox.replaceChildren();
   if(recipe.sources?.length){
     sourceBox.append(label('Original gluten-free adaptation, inspired by: ','span'));
