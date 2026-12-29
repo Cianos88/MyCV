@@ -3,7 +3,7 @@ const $ = id => document.getElementById(id);
 const meals = ['Breakfast','Lunch','Dinner'];
 const days = ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
 const key = 'no-gluten-no-cry:v2';
-const stores = ['Aldi Ireland','Lidl Ireland','Dunnes Stores','Marks & Spencer Ireland','Tesco Ireland','SuperValu'];
+const stores = ['Aldi Ireland','Lidl Ireland','Dunnes Stores','Marks & Spencer Ireland','Tesco Ireland','SuperValu Ireland'];
 let catalog, byId, active;
 let saved = {};
 try { saved = JSON.parse(localStorage.getItem(key) || '{}') || {}; } catch {}
