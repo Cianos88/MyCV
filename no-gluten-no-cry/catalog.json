@@ -463,7 +463,7 @@
       "price": {
         "unitRate": 0.004,
         "unit": "g",
-        "packageSize": 1,
+        "packageSize": 150,
         "packagePrice": 1.29,
         "packageUnit": "g"
       }
@@ -658,8 +658,8 @@
       "price": {
         "unitRate": 0.0016,
         "unit": "g",
-        "packageSize": 1,
-        "packagePrice": 1.29,
+        "packageSize": 500,
+        "packagePrice": 2.49,
         "packageUnit": "g"
       }
     },
